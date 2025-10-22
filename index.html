@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>囚笼火柴人 - 简易演示版</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen">
+      <h1 id="title">囚笼火柴人</h1>
+      <div class="buttons">
+        <button id="btn-start">开始游戏</button>
+        <button id="btn-settings">游戏设置</button>
+      </div>
+      <p class="hint">按 A / D 移动，空格跳跃。中文/EN 在设置中切换。</p>
+    </div>
+
+    <!-- Prepare Screen -->
+    <div id="prepare-screen" class="screen hidden">
+      <h2>游戏准备</h2>
+      <div class="row">
+        <label>金币栏: </label><span id="coin-count">0</span>
+      </div>
+
+      <div class="row">
+        <label>难度选择: </label>
+        <select id="difficulty-select">
+          <option value="1.0">简单 (1.0x)</option>
+          <option value="1.2">中等 (1.2x)</option>
+          <option value="1.5">困难 (1.5x)</option>
+        </select>
+      </div>
+
+      <div class="row buttons">
+        <button id="btn-shop">游戏商店</button>
+        <button id="btn-history">历史记录</button>
+      </div>
+
+      <div class="row">
+        <button id="btn-enter">进去囚笼</button>
+        <button id="btn-back-from-prepare">返回</button>
+      </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="screen hidden">
+      <h2>游戏设置</h2>
+      <div class="row">
+        <label for="lang-select">语言 / Language:</label>
+        <select id="lang-select">
+          <option value="zh">中文</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>音效:</label>
+        <button id="toggle-sound">开/关</button>
+      </div>
+      <div class="row credits">
+        <h3>制作人员</h3>
+        <ul>
+          <li>开发: YourName</li>
+          <li>美术: Demo Artist</li>
+          <li>测试: Tester</li>
+        </ul>
+      </div>
+      <div class="row">
+        <button id="btn-back-from-settings">返回</button>
+      </div>
+    </div>
+
+    <!-- Shop Screen -->
+    <div id="shop-screen" class="screen hidden">
+      <h2>游戏商店</h2>
+      <div id="shop-items"></div>
+      <div class="row">
+        <button id="btn-back-from-shop">返回</button>
+      </div>
+    </div>
+
+    <!-- History Screen -->
+    <div id="history-screen" class="screen hidden">
+      <h2>历史记录（最近 10 场）</h2>
+      <div id="history-list"></div>
+      <div class="row">
+        <button id="btn-back-from-history">返回</button>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+      <div class="hud">
+        <div>金币: <span id="hud-coins">0</span></div>
+        <div>生命: <span id="hud-health">10</span></div>
+        <div>难度: <span id="hud-difficulty">1.0x</span></div>
+        <div>时间: <span id="hud-time">0s</span></div>
+      </div>
+      <canvas id="game-canvas" width="800" height="450"></canvas>
+      <div class="row">
+        <button id="btn-exit-to-prepare">退出到准备界面</button>
+      </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="game-over" class="modal hidden">
+      <div class="modal-content">
+        <h3>游戏结束</h3>
+        <p id="game-over-stats"></p>
+        <div class="row">
+          <button id="btn-save-and-back">保存并返回准备界面</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
